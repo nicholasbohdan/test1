@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap');
+
+:root { --accent:#ffd166; --accent-2:#f88f9d; --ink:#17122b; --paper:#fff4d8; font-family:"Space Mono",monospace; color:var(--ink); background:#0e0a1b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; min-width:320px; min-height:100vh; background:radial-gradient(circle at 50% 0,#292044,#0e0a1b 55%); }
+button,a { font:inherit; }
+button { cursor:pointer; }
+.page-shell { width:min(100%,520px); margin:auto; padding:20px 14px 48px; }
+.invite-card { overflow:hidden; border:4px solid #090613; border-radius:10px; box-shadow:0 0 0 4px #41345d,0 28px 80px #0008; background:#000; }
+.scene { position:relative; min-height:min(82vh,780px); overflow:hidden; isolation:isolate; display:flex; flex-direction:column; padding:18px; color:#fff; image-rendering:pixelated; }
+.scene--sunset { background:linear-gradient(#392f6e 0 35%,#ef7b7b 65%,#ffc46b); }
+.scene--meadow { background:linear-gradient(#77bce8 0 55%,#b7df80 55%); }
+.scene--garden { background:linear-gradient(#f6b7bb 0 48%,#9acb78 48%); }
+.scene--night { background:linear-gradient(#17143e 0 60%,#4f4b72 60%); }
+.topbar { position:relative; z-index:5; display:flex; align-items:center; gap:10px; padding:10px 12px; border:3px solid #ffffffaa; background:#17122bcc; font-family:"Press Start 2P"; font-size:10px; }
+.status-dot { width:10px;height:10px;background:#73ef9a;box-shadow:0 0 10px #73ef9a; }
+.icon-btn { margin-left:auto; color:#fff; background:transparent; border:0; font-weight:bold; }
+.scene-copy { position:relative; z-index:4; text-align:center; padding:42px 8px 12px; text-shadow:3px 3px 0 #17122b; }
+.eyebrow { font-family:"Press Start 2P"; font-size:9px; letter-spacing:.05em; color:var(--accent); }
+h1,h2 { font-family:"Press Start 2P"; line-height:1.5; }
+h1 { margin:14px 0; font-size:clamp(26px,8vw,42px); }
+.scene-copy>p:last-child { max-width:420px; margin:auto; font-size:14px; }
+.pixel-sky { position:absolute; inset:0; z-index:-1; opacity:.9; }
+.star { position:absolute;width:4px;height:4px;background:#fff;box-shadow:8px 0 #fff,-8px 0 #fff,0 8px #fff,0 -8px #fff;animation:blink 1.7s steps(2) infinite; }
+.s1{top:16%;left:14%}.s2{top:10%;right:20%;animation-delay:.4s}.s3{top:30%;right:8%;animation-delay:.8s}.s4{top:25%;left:35%;animation-delay:1.2s}
+.cloud { position:absolute;width:42px;height:12px;background:#fff9;box-shadow:12px -10px #fff9,24px 0 #fff9;animation:drift 16s linear infinite; }
+.c1{top:30%;left:-70px}.c2{top:42%;left:-120px;animation-delay:8s;transform:scale(.7)}
+.art-stage { position:relative; flex:1; min-height:320px; display:flex; align-items:flex-end; justify-content:center; z-index:2; }
+.scene-art { position:absolute; inset:auto 50% 5%; transform:translateX(-50%); width:94%; max-height:78%; object-fit:contain; }
+.character { position:absolute; bottom:14%; width:25%; max-width:120px; filter:drop-shadow(4px 5px 0 #17122b66); animation:bob 1s steps(2) infinite; }
+.character--left { left:22%; }
+.character--right { right:22%; animation-delay:.5s; }
+.ground-shadow { position:absolute; bottom:11%; width:48%; height:16px; background:#17122b44; border-radius:50%; }
+.pixel-ground { position:absolute; left:0;right:0;bottom:0;height:18%; z-index:-1; background:repeating-linear-gradient(90deg,#4d7b4e 0 18px,#588b53 18px 36px); border-top:6px solid #345b3b; }
+.scene-nav { display:flex; justify-content:center; gap:10px; z-index:5; padding:12px; }
+.nav-dot { width:13px;height:13px;border:2px solid #fff;background:#17122b; padding:0; }
+.nav-dot.is-active { background:var(--accent); transform:scale(1.2); }
+.scene-controls { display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:5; }
+.pixel-btn { display:inline-flex;align-items:center;justify-content:center; min-height:46px;padding:12px 14px;border:0;text-decoration:none;text-align:center;background:var(--accent);color:var(--ink);font-family:"Press Start 2P";font-size:10px;box-shadow:inset -4px -4px #0003,4px 4px 0 #17122b; }
+.pixel-btn:active { transform:translate(3px,3px);box-shadow:inset -3px -3px #0003,1px 1px 0 #17122b; }
+.pixel-btn.secondary { background:var(--paper); }
+.details-panel { margin-top:22px;padding:30px 22px;border:4px solid #17122b;background:var(--paper);box-shadow:8px 8px 0 #6d5a87; }
+.details-panel h2 { font-size:19px; }
+.lead { line-height:1.7; }
+.countdown { display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0; }
+.countdown div { padding:10px 4px;text-align:center;border:3px solid var(--ink);background:#fff; }
+.countdown strong { display:block;font-family:"Press Start 2P";font-size:16px; }
+.countdown span { font-size:9px;text-transform:uppercase; }
+.info-grid { display:grid;gap:10px; }
+.info-grid article { padding:14px;border:3px solid var(--ink);background:#fff; }
+.info-grid span,.info-grid small { display:block; }
+.info-grid span { color:#7b668c;text-transform:uppercase;font-size:10px; }
+.actions { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px; }
+footer { padding:28px;text-align:center;color:#c9bfdc;font-size:12px; }
+.editor { position:fixed; z-index:50; top:12px;right:12px;width:min(360px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:22px;background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 #0007; }
+.editor h2 { font-size:15px; }
+.editor p { font-size:12px;line-height:1.6; }
+.editor label { display:block;margin:16px 0;font-weight:bold; }
+.editor input { display:block;width:100%;margin-top:7px; }
+.editor-close { position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:28px; }
+@keyframes bob { 50% { transform:translateY(-5px); } }
+@keyframes blink { 50% { opacity:.25; } }
+@keyframes drift { to { transform:translateX(650px); } }
+@media (max-width:420px){ .page-shell{padding:0 0 36px}.invite-card{border-radius:0;border-left:0;border-right:0}.scene{min-height:100svh}.character{width:30%}.character--left{left:16%}.character--right{right:16%}.details-panel{margin:18px 10px 0}.countdown strong{font-size:12px}.actions{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;scroll-behavior:auto!important} }
